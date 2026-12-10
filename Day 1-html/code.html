@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishnaveni B | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080d1b;
+    color: #ffffff;
+}
+
+:root {
+    --blue: #38bdf8;
+    --purple: #a78bfa;
+    --dark: #080d1b;
+    --card: #111a2e;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,13,27,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid #202b43;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+section {
+    padding: 110px 10% 70px;
+    scroll-margin-top: 65px;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.home-content {
+    max-width: 650px;
+}
+
+.home-content h4 {
+    color: var(--blue);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.home-content h1 {
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.home-content h1 span {
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.home-content h3 {
+    font-size: 22px;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    color: #aab5c8;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px #38bdf855;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+}
+
+.profile {
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 4px solid var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #172b50, #38265d);
+    box-shadow: 0 0 45px #38bdf844;
+    font-size: 95px;
+    font-weight: 700;
+    color: white;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: #b8c2d4;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    text-align: left;
+    margin-top: 30px;
+}
+
+.info div {
+    padding: 18px;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid #26334e;
+}
+
+.info strong {
+    color: var(--blue);
+}
+
+.education-card, .project-card, .skill-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #25334c;
+    transition: .3s;
+}
+
+.education-card:hover, .project-card:hover,
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.education-card {
+    max-width: 750px;
+    margin: auto;
+}
+
+.education-card h3, .project-card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.education-card p, .project-card p {
+    color: #b8c2d4;
+    line-height: 1.8;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    text-align: center;
+    padding: 25px 12px;
+}
+
+.skill-card .symbol {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    font-size: 16px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card .tag {
+    display: inline-block;
+    color: var(--blue);
+    background: #172b45;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 15px 5px 0 0;
+}
+
+.contact-content {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-content p {
+    color: #b8c2d4;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.contact-links a {
+    color: var(--blue);
+    text-decoration: none;
+    padding: 12px 20px;
+    background: var(--card);
+    border: 1px solid #26334e;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9caac0;
+    background: #050914;
+    border-top: 1px solid #202b43;
+}
+
+@media(max-width: 900px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav a {
+        margin-left: 12px;
+        font-size: 12px;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding-top: 130px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .profile {
+        width: 220px;
+        height: 220px;
+        font-size: 70px;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    section {
+        padding: 100px 6% 55px;
+    }
+
+    .home-content h1 {
+        font-size: 38px;
+    }
+
+    .info, .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Krishnaveni.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+
+    <div class="home-content">
+        <h4>Hello, Welcome to my Portfolio!</h4>
+
+        <h1>I'm <span>Krishnaveni B</span></h1>
+
+        <h3>Computer Science and Business Systems Student</h3>
+
+        <p>
+            I am a passionate student interested in programming,
+            web development and emerging technologies.
+            I enjoy learning new skills, solving problems
+            and creating innovative digital solutions.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">View My Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="profile">KB</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-content">
+
+        <p>
+            I am Krishnaveni B, a second-year Computer Science
+            and Business Systems student at Ramco Institute
+            of Technology. I am enthusiastic about technology,
+            programming, web development and problem solving.
+            My goal is to continuously improve my technical
+            knowledge and develop solutions that make a difference.
+        </p>
+
+        <div class="info">
+            <div><strong>Name:</strong> Krishnaveni B</div>
+            <div><strong>College:</strong> Ramco Institute of Technology</div>
+            <div><strong>Department:</strong> CSBS</div>
+            <div><strong>Year:</strong> Second Year</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="education-card">
+        <h3>Ramco Institute of Technology</h3>
+        <p><strong>Degree:</strong> Bachelor of Engineering (B.E.)</p>
+        <p><strong>Department:</strong> Computer Science and Business Systems</p>
+        <p><strong>Year:</strong> Second Year</p>
+        <p><strong>Location:</strong> Tamil Nadu, India</p>
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="symbol">🌐</div>
+            <h3>HTML</h3>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">🎨</div>
+            <h3>CSS</h3>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">☕</div>
+            <h3>Java</h3>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">💻</div>
+            <h3>C Programming</h3>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">🐍</div>
+            <h3>Python</h3>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">⚡</div>
+            <h3>JavaScript</h3>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">🖌️</div>
+            <h3>UI/UX Design</h3>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">🗄️</div>
+            <h3>Database Management</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <h3>Shopping List Application</h3>
+
+            <p>
+                An application designed to help users organize
+                shopping items, manage their lists and keep track
+                of the items they need to purchase.
+            </p>
+
+            <span class="tag">Application Development</span>
+            <span class="tag">Database</span>
+        </div>
+
+        <div class="project-card">
+            <h3>Employee Payroll Application</h3>
+
+            <p>
+                An application designed to manage employee details
+                and calculate net salary based on basic salary,
+                allowances and deductions.
+            </p>
+
+            <span class="tag">Java</span>
+            <span class="tag">AWT</span>
+        </div>
+
+        <div class="project-card">
+            <h3>Personal Portfolio Website</h3>
+
+            <p>
+                A responsive personal website that showcases
+                my profile, educational background, technical
+                skills and academic projects.
+            </p>
+
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <div class="contact-content">
+
+        <p>
+            Thank you for visiting my portfolio!
+            I am always interested in learning opportunities,
+            collaborations and connecting with professionals.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:yourmail@gmail.com">✉ Email Me</a>
+
+            <a href="https://www.linkedin.com/" target="_blank">
+                LinkedIn
+            </a>
+
+            <a href="https://github.com/" target="_blank">
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Krishnaveni B | Personal Portfolio</p>
+    <p>Designed with passion and creativity.</p>
+</footer>
+
+</body>
+</html>
